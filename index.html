@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fundament – prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:#0f172a;background:#fff}
+  a{color:#0f172a;text-decoration:none}a:hover{color:#334155}
+  button{font-family:Inter,sans-serif;cursor:pointer}
+  input,select{font:16px Inter,sans-serif;color:#0f172a}
+  .disp{font-family:'Space Grotesk',Inter,sans-serif}
+  .page{display:none;min-height:100vh;flex-direction:column}
+  .page.on{display:flex}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 40px;flex-wrap:wrap;gap:12px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
+  nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .nl{padding:12px 16px;font-size:15px;color:#475569}
+  .pill-o{padding:11px 20px;font-size:15px;font-weight:600;border:1.5px solid #cbd5e1;border-radius:999px}
+  .wrap{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:32px 24px 48px}
+  .back{display:inline-block;padding:10px 0;font-size:15px;color:#475569}
+  h1.big{margin:8px 0 0;font-size:clamp(34px,4vw,52px);letter-spacing:-.02em;line-height:1.08}
+  .lead{margin:12px 0 0;font-size:18px;color:#475569}
+  footer{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 40px;border-top:1px solid #e2e8f0;font-size:13px;line-height:1.5;color:#475569;text-align:center}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;width:100%;max-width:980px}
+  .choice{display:flex;flex-direction:column;gap:18px;padding:36px;border-radius:24px;transition:all .2s}
+  .choice:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(15,23,42,.10)}
+  .chip{padding:7px 12px;border-radius:999px;background:#fff;font-size:14px;font-weight:600}
+  .cta{margin-top:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;color:#fff;font-size:17px;font-weight:600}
+  .icon{display:flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:14px}
+  .step{display:flex;gap:14px;align-items:flex-start;font-size:16px;line-height:1.5}
+  .num{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;color:#fff;font-size:14px;font-weight:700}
+  .card{display:flex;flex-direction:column;gap:16px;padding:26px;border:1.5px solid #e2e8f0;border-radius:22px;background:#fff;transition:box-shadow .2s}
+  .card:hover{box-shadow:0 16px 36px rgba(15,23,42,.10)}
+  .tog{min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;background:#fff;color:#0f172a;border:1.5px solid #cbd5e1}
+  .tog.sel{background:#0f172a;color:#fff;border-color:#0f172a}
+  .amt.sel{background:#15803d;color:#fff;border-color:#15803d}
+  .btn{min-height:52px;border:none;border-radius:999px;font-weight:600;font-size:16px;color:#fff}
+  .stat b{display:block;font-family:'Space Grotesk',Inter,sans-serif;font-size:26px}
+  .stat span{font-size:13px;color:#475569}
+  label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+  .inp{min-height:52px;padding:0 16px;border:1.5px solid #cbd5e1;border-radius:14px;background:#fff}
+  .h2n{margin:0;display:flex;align-items:center;gap:12px;font-size:21px}
+  .h2n i{font-style:normal;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:15px}
+  .doc{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:#fff}
+  .up{flex:none;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;background:#1d4ed8;color:#fff;border:1.5px solid #1d4ed8}
+  .up.ok{background:#dcfce7;color:#166534;border-color:#86efac}
+  @media (max-width:640px){header{padding:18px 20px}.choice{padding:26px}}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="p-home">
+  <header>
+    <a href="#home" class="logo disp"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="18" width="24" height="7" rx="2" fill="#0f172a"/><rect x="6" y="10" width="16" height="6" rx="2" fill="#15803d"/><rect x="10" y="3" width="8" height="5" rx="2" fill="#1d4ed8"/></svg>fundament</a>
+    <nav><a href="#how" class="nl">How it works</a><a href="#invest" class="nl">Loans</a><a href="#login" class="pill-o">Log in</a></nav>
+  </header>
+  <main style="flex:1;display:flex;flex-direction:column;align-items:center;padding:56px 24px 40px">
+    <h1 class="disp" style="margin:0;font-size:clamp(40px,5.4vw,72px);line-height:1.04;letter-spacing:-.03em;text-align:center;max-width:900px">Real estate finance.<br>Simple.</h1>
+    <p style="margin:20px 0 0;font-size:20px;line-height:1.5;color:#475569;text-align:center;max-width:620px">Invest in loans secured by property. Or apply for a loan for your own project.</p>
+    <div class="grid2" style="margin-top:48px">
+      <a href="#invest" class="choice" style="background:#f0fdf4;border:2px solid #15803d">
+        <div style="display:flex;align-items:center;gap:14px"><span class="icon" style="background:#15803d"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><span style="font-size:15px;font-weight:600;color:#15803d;letter-spacing:.04em">FOR INVESTORS</span></div>
+        <span class="disp" style="font-size:34px;font-weight:700;line-height:1.1">I want to invest</span>
+        <span style="font-size:17px;line-height:1.5;color:#334155">Lend to real estate projects. Fixed interest, paid out every month.</span>
+        <span style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip" style="border:1px solid #bbf7d0">from €[MIN]</span><span class="chip" style="border:1px solid #bbf7d0">[X]–[Y]% interest</span><span class="chip" style="border:1px solid #bbf7d0">1st mortgage</span></span>
+        <span class="cta" style="background:#15803d">View loans →</span>
+      </a>
+      <a href="#apply" class="choice" style="background:#eff6ff;border:2px solid #1d4ed8">
+        <div style="display:flex;align-items:center;gap:14px"><span class="icon" style="background:#1d4ed8"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span><span style="font-size:15px;font-weight:600;color:#1d4ed8;letter-spacing:.04em">FOR DEVELOPERS</span></div>
+        <span class="disp" style="font-size:34px;font-weight:700;line-height:1.1">I need financing</span>
+        <span style="font-size:17px;line-height:1.5;color:#334155">Apply for a loan and upload your documents. A response within [X] working days.</span>
+        <span style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip" style="border:1px solid #bfdbfe">€[MIN] – €[MAX]</span><span class="chip" style="border:1px solid #bfdbfe">apply in 5 minutes</span><span class="chip" style="border:1px solid #bfdbfe">no bank needed</span></span>
+        <span class="cta" style="background:#1d4ed8">Apply for a loan →</span>
+      </a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;margin-top:44px;font-size:15px;color:#334155">
+      <span>✓ First-ranking mortgage</span><span>✓ Money held by an independent foundation</span><span>✓ AFM: [LICENCE STATUS]</span>
+    </div>
+    <section id="how" style="width:100%;max-width:980px;margin-top:96px">
+      <h2 class="disp" style="margin:0;text-align:center;font-size:38px;letter-spacing:-.02em">How it works</h2>
+      <div class="grid2" style="margin-top:32px">
+        <div class="card"><span style="font-size:14px;font-weight:600;color:#15803d;letter-spacing:.04em">INVESTORS</span>
+          <div class="step"><span class="num" style="background:#15803d">1</span><span><b>Pick a loan.</b> See interest, term and security at a glance.</span></div>
+          <div class="step"><span class="num" style="background:#15803d">2</span><span><b>Invest.</b> Your money goes to an independent foundation, not to us.</span></div>
+          <div class="step"><span class="num" style="background:#15803d">3</span><span><b>Get paid monthly.</b> Interest every month, principal back at the end.</span></div>
+          <a href="#invest" class="cta" style="background:#15803d;font-size:16px;padding:14px 22px">View loans</a></div>
+        <div class="card"><span style="font-size:14px;font-weight:600;color:#1d4ed8;letter-spacing:.04em">DEVELOPERS</span>
+          <div class="step"><span class="num" style="background:#1d4ed8">1</span><span><b>Apply.</b> Amount, address and type of project. Five minutes.</span></div>
+          <div class="step"><span class="num" style="background:#1d4ed8">2</span><span><b>Upload documents.</b> Valuation, deed, budget, accounts, ID.</span></div>
+          <div class="step"><span class="num" style="background:#1d4ed8">3</span><span><b>Get funded.</b> We place your loan with investors and pay out at the notary.</span></div>
+          <a href="#apply" class="cta" style="background:#1d4ed8;font-size:16px;padding:14px 22px">Apply for a loan</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><nav style="justify-content:center;gap:6px 22px"><a href="#invest">Invest</a><a href="#apply">Apply</a><a href="#how">How it works</a><a href="#login">Log in</a></nav><span>Prototype. Please note: investing in loans carries risk. You may lose (part of) your investment.</span></footer>
+</section>
+
+<!-- ============ INVEST ============ -->
+<section class="page" id="p-invest">
+  <header>
+    <a href="#home" class="logo disp"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="18" width="24" height="7" rx="2" fill="#0f172a"/><rect x="6" y="10" width="16" height="6" rx="2" fill="#15803d"/><rect x="10" y="3" width="8" height="5" rx="2" fill="#1d4ed8"/></svg>fundament</a>
+    <nav><a href="#apply" class="nl">Need financing?</a><a href="#login" class="pill-o">Log in</a></nav>
+  </header>
+  <main class="wrap">
+    <a href="#home" class="back">← Back</a>
+    <h1 class="big disp">Pick a loan. Invest in one click.</h1>
+    <p class="lead">Every loan is secured by property. You receive interest every month.</p>
+    <div id="banner"></div>
+    <div id="filters" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px"></div>
+    <div id="loans" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:26px"></div>
+  </main>
+  <footer>The projects on this page are examples. Investing carries risk: you may lose (part of) your investment.</footer>
+</section>
+
+<!-- ============ APPLY ============ -->
+<section class="page" id="p-apply">
+  <header>
+    <a href="#home" class="logo disp"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="18" width="24" height="7" rx="2" fill="#0f172a"/><rect x="6" y="10" width="16" height="6" rx="2" fill="#15803d"/><rect x="10" y="3" width="8" height="5" rx="2" fill="#1d4ed8"/></svg>fundament</a>
+    <nav><a href="#invest" class="nl">Want to invest?</a><a href="#login" class="pill-o">Log in</a></nav>
+  </header>
+  <main class="wrap">
+    <a href="#home" class="back">← Back</a>
+    <div id="apply-done" style="display:none;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:90px 20px">
+      <span style="display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:999px;background:#1d4ed8"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+      <h1 class="disp" style="margin:0;font-size:44px;letter-spacing:-.02em">Application received</h1>
+      <p style="margin:0;font-size:18px;line-height:1.5;color:#475569;max-width:520px">You uploaded <span id="doneCount">0</span> of 5 documents. Within [X] working days you'll hear whether your project qualifies, and at what interest rate.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:10px">
+        <a href="#home" class="btn" style="display:inline-flex;align-items:center;padding:0 26px;background:#0f172a">Back to home</a>
+        <button type="button" class="tog" style="min-height:52px" onclick="resetApply()">New application</button>
+      </div>
+    </div>
+    <div id="apply-form">
+      <h1 class="big disp">Apply for a loan in 3 steps.</h1>
+      <p class="lead">Tell us about your project, upload your documents, done.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:28px;margin-top:32px;align-items:flex-start">
+        <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:18px;padding:30px;border:1.5px solid #e2e8f0;border-radius:22px">
+          <h2 class="h2n"><i>1</i>Your project</h2>
+          <label>How much do you want to borrow?<input class="inp" type="text" placeholder="€1,500,000"></label>
+          <label>Project address<input class="inp" type="text" placeholder="Street, number, city"></label>
+          <label>Type of project<select class="inp"><option>Conversion (commercial → residential)</option><option>New build</option><option>Purchase of investment property</option><option>Refinancing</option></select></label>
+          <h2 class="h2n" style="margin-top:10px"><i>3</i>Your details</h2>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><label>Name<input class="inp" type="text"></label><label>Phone<input class="inp" type="tel"></label></div>
+          <label>Email<input class="inp" type="email"></label>
+        </div>
+        <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:14px;padding:30px;border-radius:22px;background:#eff6ff;border:1.5px solid #bfdbfe">
+          <h2 class="h2n"><i>2</i>Your documents</h2>
+          <span style="font-size:15px;color:#334155"><span id="upCount">0</span> of 5 uploaded</span>
+          <div style="height:8px;border-radius:999px;background:#dbeafe;overflow:hidden"><div id="upBar" style="height:100%;width:0;background:#1d4ed8;border-radius:999px;transition:width .2s"></div></div>
+          <div id="docs" style="display:flex;flex-direction:column;gap:14px"></div>
+          <p style="margin:4px 0 0;font-size:13px;line-height:1.5;color:#475569">PDF, Word or photo. Don't have everything yet? Submit anyway: you can add the rest later.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:28px">
+        <button type="button" class="btn" style="min-height:58px;padding:0 34px;background:#1d4ed8;font-size:18px" onclick="submitApply()">Submit application</button>
+        <span style="font-size:14px;color:#475569">Free and without obligation. Your details are treated confidentially.</span>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ============ LOGIN ============ -->
+<section class="page" id="p-login" style="background:#f8fafc">
+  <header>
+    <a href="#home" class="logo disp"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="18" width="24" height="7" rx="2" fill="#0f172a"/><rect x="6" y="10" width="16" height="6" rx="2" fill="#15803d"/><rect x="10" y="3" width="8" height="5" rx="2" fill="#1d4ed8"/></svg>fundament</a>
+    <a href="#home" class="nl">← Back to home</a>
+  </header>
+  <main style="flex:1;display:flex;justify-content:center;align-items:flex-start;padding:48px 24px">
+    <div style="width:100%;max-width:460px;display:flex;flex-direction:column;gap:18px;padding:36px;border-radius:24px;background:#fff;border:1.5px solid #e2e8f0">
+      <h1 class="disp" style="margin:0;font-size:34px;letter-spacing:-.02em">Log in</h1>
+      <p style="margin:0;font-size:16px;color:#475569">This is a prototype. Pick an account type to see the next screen.</p>
+      <a href="#invest" style="display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:0 22px;border-radius:18px;background:#f0fdf4;border:2px solid #15803d;font-size:17px;font-weight:600">I'm an investor <span style="color:#15803d">→</span></a>
+      <a href="#apply" style="display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:0 22px;border-radius:18px;background:#eff6ff;border:2px solid #1d4ed8;font-size:17px;font-weight:600">I'm a borrower <span style="color:#1d4ed8">→</span></a>
+      <p style="margin:6px 0 0;font-size:14px;color:#475569;text-align:center">New here? <a href="#home" style="font-weight:600;text-decoration:underline">Start on the homepage</a></p>
+    </div>
+  </main>
+</section>
+
+<script>
+const loans = [
+  { id:1, type:'Conversion', place:'Utrecht', name:'Office building → 24 apartments', rate:'[X]%', term:'18 mo', ltv:'60%', pct:72, security:'1st mortgage + interest reserve' },
+  { id:2, type:'New build', place:'Amersfoort', name:'12 family homes', rate:'[X]%', term:'24 mo', ltv:'65%', pct:41, security:'1st mortgage + pledge on rent' },
+  { id:3, type:'Refinancing', place:'Nieuwegein', name:'Let residential-retail building', rate:'[X]%', term:'36 mo', ltv:'55%', pct:88, security:'1st mortgage' }
+];
+const opts = ['€1,000','€5,000','€10,000'];
+const S = { filter:'All', status:{}, amount:{} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderInvest(){
+  document.getElementById('filters').innerHTML = ['All','Conversion','New build','Refinancing']
+    .map(f => `<button type="button" class="tog ${f===S.filter?'sel':''}" onclick="setFilter('${f}')">${f}</button>`).join('');
+  document.getElementById('loans').innerHTML = loans.filter(l => S.filter==='All' || l.type===S.filter).map(l => {
+    const st = S.status[l.id] || 'idle', chosen = S.amount[l.id] || opts[0];
+    const pct = st==='done' ? Math.min(l.pct+3,100) : l.pct;
+    let action;
+    if (st==='idle') action = `<button type="button" class="btn" style="background:#15803d" onclick="setSt(${l.id},'confirm')">Invest from €[MIN]</button>`;
+    else if (st==='confirm') action = `<div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:#f8fafc">
+        <span style="font-size:14px;font-weight:600">How much do you want to invest?</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${opts.map(o=>`<button type="button" class="tog amt ${o===chosen?'sel':''}" style="font-size:14px;padding:0 14px" onclick="setAmt(${l.id},'${o}')">${o}</button>`).join('')}</div>
+        <div style="display:flex;gap:8px"><button type="button" class="btn" style="flex:1;min-height:48px;font-size:15px;background:#15803d" onclick="setSt(${l.id},'done')">Confirm ${chosen}</button>
+        <button type="button" class="tog" style="min-height:48px" onclick="setSt(${l.id},'idle')">Cancel</button></div></div>`;
+    else action = `<div style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;background:#0f172a;color:#fff;font-weight:600">✓ Invested ${chosen}</div>`;
+    return `<article class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="padding:5px 10px;border-radius:999px;background:#f1f5f9;font-size:12px;font-weight:600;color:#475569">EXAMPLE · ${esc(l.type)}</span><span style="font-size:13px;color:#475569">${esc(l.place)}</span></div>
+      <h2 style="margin:0;font-size:21px;line-height:1.25">${esc(l.name)}</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <div class="stat"><b style="color:#15803d">${l.rate}</b><span>interest p.a.</span></div>
+        <div class="stat"><b>${l.term}</b><span>term</span></div>
+        <div class="stat"><b>${l.ltv}</b><span>LTV</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:8px"><div style="height:10px;border-radius:999px;background:#e2e8f0;overflow:hidden"><div style="height:100%;width:${pct}%;background:#15803d;border-radius:999px"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:14px;color:#334155"><span><b>${pct}%</b> funded</span><span>of €[AMOUNT]</span></div></div>
+      <div style="font-size:13px;color:#334155">✓ ${esc(l.security)}</div>
+      ${action}</article>`;
+  }).join('');
+  const n = Object.values(S.status).filter(v => v==='done').length;
+  document.getElementById('banner').innerHTML = n ? `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;padding:16px 20px;border-radius:16px;background:#f0fdf4;border:1.5px solid #86efac;font-size:16px"><span><b>${n} investment(s) confirmed.</b> You'll get a confirmation email with your loan agreement.</span><button type="button" class="tog" style="border-color:#15803d;color:#15803d" onclick="resetInvest()">Start over</button></div>` : '';
+}
+function setFilter(f){ S.filter=f; renderInvest(); }
+function setSt(id,v){ S.status[id]=v; renderInvest(); }
+function setAmt(id,o){ S.amount[id]=o; renderInvest(); }
+function resetInvest(){ S.status={}; S.amount={}; renderInvest(); }
+
+const docs = [
+  ['val','Valuation report','Recent, by a certified valuer'],
+  ['deed','Purchase agreement or title deed','For the property used as security'],
+  ['bud','Construction budget and planning','For new build or conversion'],
+  ['acc','Annual accounts','Last 2 years of your company'],
+  ['kvk','Chamber of Commerce extract and ID','Of the directors']
+];
+const U = {};
+function renderDocs(){
+  document.getElementById('docs').innerHTML = docs.map(([id,n,h]) =>
+    `<div class="doc"><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:16px;font-weight:600">${n}</span><span style="font-size:13px;color:#475569">${h}</span></div>
+     <button type="button" class="up ${U[id]?'ok':''}" onclick="toggleDoc('${id}')">${U[id]?'✓ Uploaded':'Upload'}</button></div>`).join('');
+  const c = Object.values(U).filter(Boolean).length;
+  document.getElementById('upCount').textContent = c;
+  document.getElementById('upBar').style.width = (c*20)+'%';
+  document.getElementById('doneCount').textContent = c;
+}
+function toggleDoc(id){ U[id]=!U[id]; renderDocs(); }
+function submitApply(){ document.getElementById('apply-form').style.display='none'; document.getElementById('apply-done').style.display='flex'; window.scrollTo(0,0); }
+function resetApply(){ for (const k in U) delete U[k]; renderDocs(); document.getElementById('apply-form').style.display='block'; document.getElementById('apply-done').style.display='none'; }
+
+function route(){
+  const h = location.hash.replace("#","") || '';
+  const map = { '':'home', how:'home', invest:'invest', apply:'apply', login:'login' };
+  const p = map[h] || 'home';
+  document.querySelectorAll('.page').forEach(s => s.classList.toggle('on', s.id==='p-'+p));
+  if (h==='how') document.getElementById('how').scrollIntoView({behavior:'smooth'}); else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', route);
+renderInvest(); renderDocs(); route();
+</script>
+</body>
+</html>
